@@ -3,44 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kasturi Stock</title>
+    <title>Kasturi Stock Pro</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app-container">
-        <header>
-            <h1>Kasturi Inventory</h1>
-        </header>
+        <header><h1>Kasturi & Ganga Jamuna</h1></header>
 
         <section class="transaction-card">
-            <h3>Quick Update</h3>
+            <h3>Update Stock</h3>
             <select id="productSelect"></select>
-            <input type="number" id="bulkQty" placeholder="Qty" inputmode="numeric">
+            
+            <div class="unit-toggle">
+                <input type="number" id="qtyInput" placeholder="Enter Quantity" inputmode="numeric">
+                <select id="unitSelect">
+                    <option value="bundle">Bundles</option>
+                    <option value="bag">Bags (10 per bag)</option>
+                </select>
+            </div>
+
             <div class="button-group">
-                <button class="btn add" onclick="handleTransaction('add')">Stock In</button>
-                <button class="btn sell" onclick="handleTransaction('sell')">Sell Out</button>
+                <button class="btn add" onclick="handleTransaction('purchase')">Stock In (Purchase)</button>
+                <button class="btn sell" onclick="handleTransaction('sale')">Stock Out (Sell)</button>
             </div>
         </section>
 
         <section class="table-section">
-            <h3>Current Stock</h3>
+            <h3>Current Inventory</h3>
             <div class="scroll-wrapper">
-                <table id="inventoryTable">
-                    <thead><tr><th>Product</th><th>Stock</th></tr></thead>
+                <table>
+                    <thead><tr><th>Product</th><th>Bags</th><th>Bundles</th></tr></thead>
                     <tbody id="inventoryBody"></tbody>
                 </table>
             </div>
         </section>
 
         <section class="table-section">
-            <h3>Sales Log</h3>
-            <div class="scroll-wrapper log-height">
+            <h3>Transaction Logs</h3>
+            <div class="tabs">
+                <button onclick="showTab('sales')">Sales Log</button>
+                <button onclick="showTab('purchases')">Purchase Log</button>
+            </div>
+            
+            <div id="salesTab" class="log-height scroll-wrapper">
                 <table id="salesLogTable">
                     <thead><tr><th>Date</th><th>Item</th><th>Qty</th></tr></thead>
                     <tbody id="salesLogBody"></tbody>
                 </table>
             </div>
-            <button class="btn clear" onclick="clearHistory()">Clear History</button>
+
+            <div id="purchaseTab" class="log-height scroll-wrapper" style="display:none;">
+                <table id="purchaseLogTable">
+                    <thead><tr><th>Date</th><th>Item</th><th>Qty</th></tr></thead>
+                    <tbody id="purchaseLogBody"></tbody>
+                </table>
+            </div>
+            <button class="btn clear" onclick="clearLogs()">Clear All History (PIN)</button>
         </section>
     </div>
     <script src="script.js"></script>
